@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../.flowbite-react/class-list.json";
+
+:root {
+  color-scheme: light;
+
+  /* Warm editorial paper. `surface` stays one step lighter than `paper` and
+     one step cooler than pure white, so cards separate by tone and hairline
+     rather than by shadow. */
+  --paper: #f7f4ec;
+  --surface: #fffdf8;
+  --ink: #1a1a17;
+  --muted: #5c5f56;
+  --border: #d8d2c2;
+  --accent: #0f5b52;
+  --accent-soft: #e1ebe5;
+  --signal: #a94f2b;
+  --grid-dot: rgb(26 26 23 / 0.055);
+
+  /* Keep Flowbite's internal primary variables in sync with the accent. */
+  --primary-50: #f0f7f5;
+  --primary-100: #e1ebe5;
+  --primary-200: #bfd9d3;
+  --primary-300: #94beb6;
+  --primary-400: #5e9e94;
+  --primary-500: #3b8378;
+  --primary-600: #266b61;
+  --primary-700: #0f5b52;
+  --primary-800: #0c4a45;
+  --primary-900: #0b3e3a;
+  --primary-950: #052926;
+
+  --page-max: 80rem;
+  --gutter: 1.25rem;
+  --section-space: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+    --section-space: 6rem;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Green-black canvas with `surface` held a clear step above it, so cards and
+     the sticky header read as distinct planes without any light leaks. */
+  --paper: #0b1110;
+  --surface: #151c19;
+  --ink: #eaebe3;
+  --muted: #9ba49d;
+  --border: #2c3530;
+  --accent: #79d1c2;
+  --accent-soft: #17302b;
+  --signal: #dfa079;
+  --grid-dot: rgb(234 235 227 / 0.06);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Flowbite primary scale now follows the teal accent. */
+  --color-primary-50: #f0f7f5;
+  --color-primary-100: #e1ebe5;
+  --color-primary-200: #bfd9d3;
+  --color-primary-300: #94beb6;
+  --color-primary-400: #5e9e94;
+  --color-primary-500: #3b8378;
+  --color-primary-600: #266b61;
+  --color-primary-700: #0f5b52;
+  --color-primary-800: #0c4a45;
+  --color-primary-900: #0b3e3a;
+  --color-primary-950: #052926;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+      -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Editorial hierarchy: Newsreader carries the display sizes and tightens as
+     the type grows; supporting headings stay in the sans face. */
+  :where(h1, h2, h3) {
+    font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    letter-spacing: -0.028em;
+  }
+
+  :where(h2) {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  :where(h3) {
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+  }
+
+  :where(h4, h5, h6) {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+      -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  :where(p) {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 0.06em;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  hr {
+    border-color: var(--border);
+  }
+
+  .prose {
+    --tw-prose-body: var(--ink);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-lead: var(--muted);
+    --tw-prose-links: var(--accent);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-counters: var(--muted);
+    --tw-prose-bullets: var(--muted);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--muted);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-captions: var(--muted);
+    --tw-prose-code: var(--ink);
+    --tw-prose-pre-code: #eaebe3;
+    --tw-prose-pre-bg: #101614;
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border);
+
+    --tw-prose-invert-body: var(--ink);
+    --tw-prose-invert-headings: var(--ink);
+    --tw-prose-invert-lead: var(--muted);
+    --tw-prose-invert-links: var(--accent);
+    --tw-prose-invert-bold: var(--ink);
+    --tw-prose-invert-counters: var(--muted);
+    --tw-prose-invert-bullets: var(--muted);
+    --tw-prose-invert-hr: var(--border);
+    --tw-prose-invert-quotes: var(--muted);
+    --tw-prose-invert-quote-borders: var(--accent);
+    --tw-prose-invert-captions: var(--muted);
+    --tw-prose-invert-code: var(--ink);
+    --tw-prose-invert-pre-code: #eaebe3;
+    --tw-prose-invert-pre-bg: #101614;
+    --tw-prose-invert-th-borders: var(--border);
+    --tw-prose-invert-td-borders: var(--border);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section-space {
+    padding-block: var(--section-space);
+  }
+
+  .hairline {
+    border-color: var(--border);
+  }
+
+  .meta-label {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+      monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Buttons share a 2.5rem control height with the header icon buttons. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background-color: var(--surface);
+    color: var(--ink);
+    padding: 0.625rem 1rem;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+      -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    border-color: var(--color-primary-800);
+    background-color: var(--color-primary-800);
+    color: #ffffff;
+  }
+
+  .dark .btn-primary {
+    color: #08211d;
+  }
+
+  .dark .btn-primary:hover {
+    border-color: var(--color-primary-300);
+    background-color: var(--color-primary-300);
+    color: #08211d;
+  }
+
+  /* An accent-filled button cannot use an accent focus ring, so the ring
+     switches to `ink` and sits just outside the border. */
+  .btn-primary:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Long-form reading: serif headings at editorial weights, quieter link
+     underlines, and quoted passages set in the display serif. */
+  .prose h2,
+  .prose h3 {
+    font-weight: 600;
+  }
+
+  .prose a {
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .prose blockquote {
+    font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    font-style: italic;
+    border-inline-start-width: 2px;
+  }
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
