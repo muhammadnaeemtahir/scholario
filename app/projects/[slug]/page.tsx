@@ -8,6 +8,8 @@ import { BackLink } from "@/app/components/back-link";
 import { projectStatusClass } from "@/app/components/project-card";
 import { ProjectSkeleton } from "@/app/components/project-skeletons";
 import { ProseContent } from "@/app/components/prose-content";
+import { createPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export async function generateStaticParams() {
   const projects = await getAllProjects();
@@ -24,10 +26,16 @@ export async function generateMetadata({
     return {};
   }
 
-  return {
+  // `project.slug` is the resolved canonical slug, so a filename alias resolves
+  // to the same canonical URL instead of creating a duplicate one.
+  return createPageMetadata({
     title: project.title,
-    description: project.description,
-  };
+    description: project.description ?? siteConfig.description,
+    path: `/projects/${project.slug}`,
+    keywords: project.category
+      ? [project.category, ...project.tags]
+      : project.tags,
+  });
 }
 
 export default function ProjectPage({

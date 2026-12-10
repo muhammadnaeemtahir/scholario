@@ -4,14 +4,17 @@ import { PageHero } from "@/app/components/page-hero";
 import { SectionHeading } from "@/app/components/section-heading";
 import { SurfaceCard } from "@/app/components/surface-card";
 import { publications, type Publication } from "@/lib/publications";
+import { createPageMetadata } from "@/lib/seo";
 
 const pageDescription =
   "Example research entries demonstrating the publications layout. No real papers or conference contributions are included.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Publications & Scientific Work",
   description: pageDescription,
-};
+  path: "/publications",
+  keywords: ["publications", "research work", "scientific writing"],
+});
 
 // The dummy label is intentionally verbose and applied to every sample entry, so
 // a placeholder can never read as a real citation.

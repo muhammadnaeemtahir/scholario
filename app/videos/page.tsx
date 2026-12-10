@@ -4,12 +4,17 @@ import { PageHero } from "@/app/components/page-hero";
 import { SectionHeading } from "@/app/components/section-heading";
 import { SurfaceCard } from "@/app/components/surface-card";
 import { videos, type Video } from "./videos";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const pageDescription =
+  "Sample video entries used to demonstrate the video gallery layout.";
+
+export const metadata: Metadata = createPageMetadata({
   title: "Videos",
-  description:
-    "Sample video entries used to demonstrate the video gallery layout.",
-};
+  description: pageDescription,
+  path: "/videos",
+  keywords: ["videos", "talks", "video gallery"],
+});
 
 function watchUrl(id: string) {
   return `https://www.youtube.com/watch?v=${id}`;
@@ -109,10 +114,7 @@ export default function VideosPage() {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        title="Videos"
-        description="Sample video entries used to demonstrate the video gallery layout."
-      />
+      <PageHero title="Videos" description={pageDescription} />
 
       <div>
         <div className="container-page py-12 space-y-16 lg:py-16">

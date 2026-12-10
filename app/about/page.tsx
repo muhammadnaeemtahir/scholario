@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/app/components/page-hero";
 import { SectionHeading } from "@/app/components/section-heading";
+import { createPageMetadata } from "@/lib/seo";
 
 const pageDescription =
   "An example about page for the starter. Replace the placeholder copy with your own academic and professional background.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About",
   description: pageDescription,
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

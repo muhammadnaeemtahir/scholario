@@ -24,6 +24,9 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
+// Site-wide defaults. Canonical URLs and page-specific Open Graph/Twitter values
+// are set per route with `createPageMetadata` (lib/seo.ts), because nested
+// metadata is merged shallowly and would otherwise inherit these defaults.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -31,9 +34,12 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    url: "/",
     title: siteConfig.title,
     description: siteConfig.description,
   },

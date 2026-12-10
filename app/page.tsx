@@ -1,11 +1,22 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { PageHero } from "@/app/components/page-hero";
 import { PostList } from "@/app/components/post-list";
 import { PostListSkeleton } from "@/app/components/blog-skeletons";
 import { SectionHeading } from "@/app/components/section-heading";
 import { SurfaceCard } from "@/app/components/surface-card";
+import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+
+// The homepage is the blog listing, so its title stays the full site title
+// instead of taking the `| Scholario` suffix twice.
+export const metadata: Metadata = createPageMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (

@@ -6,20 +6,22 @@ import { ProjectCard } from "@/app/components/project-card";
 import { ProjectListSkeleton } from "@/app/components/project-skeletons";
 import { SectionHeading } from "@/app/components/section-heading";
 import { SurfaceCard } from "@/app/components/surface-card";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const pageDescription =
+  "Example project case studies demonstrating reproducible technical detail.";
+
+export const metadata: Metadata = createPageMetadata({
   title: "Projects",
-  description:
-    "Example project case studies demonstrating reproducible technical detail.",
-};
+  description: pageDescription,
+  path: "/projects",
+  keywords: ["projects", "case studies", "technical writing"],
+});
 
 export default function ProjectsPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        title="Projects"
-        description="Example project case studies demonstrating reproducible technical detail."
-      />
+      <PageHero title="Projects" description={pageDescription} />
 
       <div className="container-page py-12 lg:py-16">
         <SectionHeading>Example projects</SectionHeading>

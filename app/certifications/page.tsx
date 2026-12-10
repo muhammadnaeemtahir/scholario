@@ -4,14 +4,17 @@ import { PageHero } from "@/app/components/page-hero";
 import { SectionHeading } from "@/app/components/section-heading";
 import { SurfaceCard } from "@/app/components/surface-card";
 import { certificates, type Certificate } from "@/lib/certifications";
+import { createPageMetadata } from "@/lib/seo";
 
 const pageDescription =
   "Example credentials demonstrating the certifications layout. Replace the demo entries with your own.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Certifications",
   description: pageDescription,
-};
+  path: "/certifications",
+  keywords: ["certifications", "courses", "specializations", "credentials"],
+});
 
 // Both groups are derived from the single `certificates` source, so they keep
 // the newest-first ordering already applied there.

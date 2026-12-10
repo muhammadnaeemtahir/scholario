@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { getAllProjects } from "@/lib/projects";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl } from "@/lib/seo";
 
-const baseUrl = siteConfig.url;
-
+// Public, indexable routes only. There is no `/blog` index and no `/contact`
+// route, and error/not-found routes are intentionally absent.
 const staticRoutes = [
-  "",
+  "/",
   "/about",
   "/certifications",
   "/leadership",
@@ -20,7 +20,7 @@ function toEntry(
   lastModified?: string
 ): MetadataRoute.Sitemap[number] {
   return {
-    url: `${baseUrl}${path}`,
+    url: absoluteUrl(path),
     ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
   };
 }

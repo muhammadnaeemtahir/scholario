@@ -6,6 +6,8 @@ import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { BackLink } from "@/app/components/back-link";
 import { PostSkeleton } from "@/app/components/blog-skeletons";
 import { ProseContent } from "@/app/components/prose-content";
+import { createPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
@@ -24,18 +26,19 @@ export async function generateMetadata({
     return {};
   }
 
-  const title =
-    typeof post.metadata.title === "string" && post.metadata.title.trim()
-      ? post.metadata.title
-      : "Blog post";
+  const { title, date, description, tags, author } = post.metadata;
 
-  return {
+  // The canonical URL always uses the resolved slug, so a filename alias never
+  // becomes a second indexable URL for the same post.
+  return createPageMetadata({
     title,
-    description:
-      typeof post.metadata.description === "string"
-        ? post.metadata.description
-        : undefined,
-  };
+    description: description ?? siteConfig.description,
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: date,
+    keywords: tags ?? [],
+    authors: author ? [author] : [],
+  });
 }
 
 export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {

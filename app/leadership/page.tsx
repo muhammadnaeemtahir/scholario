@@ -8,14 +8,17 @@ import {
   leadershipSections,
   type LeadershipEntry,
 } from "@/lib/leadership";
+import { createPageMetadata } from "@/lib/seo";
 
 const pageDescription =
   "Example leadership, volunteering, and participation entries demonstrating this page's layout.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Leadership & Engagement",
   description: pageDescription,
-};
+  path: "/leadership",
+  keywords: ["leadership", "volunteering", "community engagement"],
+});
 
 // Sections without entries are dropped, so no empty headings are rendered.
 const sections = leadershipSections
