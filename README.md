@@ -4,6 +4,12 @@ Scholario is a reusable Next.js starter for an academic and technical portfolio.
 
 The starter ships with neutral demonstration content only. No real CV, employment history, credentials, publications, or personal contact details are included.
 
+## Live Preview
+
+Check out the deployed Scholario portfolio template:
+
+🌐 **[View Live Demo](https://scholario-portfolio.vercel.app/)**
+
 ## Features
 
 - Markdown blog with validated frontmatter, slug handling, and newest-first listing
