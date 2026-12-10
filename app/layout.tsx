@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
+  verification: {
+    google: "NGmeSx4iE4M1ndu1GllbXpv1APM1vAPBhC576Dsa8J8",
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
