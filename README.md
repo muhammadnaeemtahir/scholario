@@ -156,6 +156,7 @@ The project is compatible with Vercel zero-config deployment. Before deploying:
 
 ## Documentation
 
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — how to set up, make a change, and open a pull request
 - [PROJECT.md](./PROJECT.md) — architecture and content model
 - [AGENTS.md](./AGENTS.md) — contributor and coding-agent rules
 - [PORTFOLIO_MAINTENANCE.md](./PORTFOLIO_MAINTENANCE.md) — content-maintenance guide
